@@ -255,10 +255,10 @@ def retrieve_proxy(proxy=None):
         old_var = os.environ["HTTP_PROXY"], os.environ["HTTPS_PROXY"]
         os.environ["HTTP_PROXY"] = http_proxy
         os.environ["HTTPS_PROXY"] = https_proxy
-        yield http_proxy, https_proxy  # return new proxy
-
-        # return old proxy
-        os.environ["HTTP_PROXY"], os.environ["HTTPS_PROXY"] = old_var
+        try:
+            yield http_proxy, https_proxy
+        finally:
+            os.environ["HTTP_PROXY"], os.environ["HTTPS_PROXY"] = old_var
 
 
 # 处理latex options
